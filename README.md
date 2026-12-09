@@ -208,17 +208,9 @@ The [Zodiac documentation](https://docs.zodiac.eco) offers tutorials on how to u
 
 ### Audits
 
-Zodiac has been audited by the [G0 group](https://github.com/g0-group).
+All Zodiac audit reports, for the core contracts and for each module, modifier and guard, are listed in the [audits](https://github.com/zodiaceco/zodiac-deployments/tree/master/audits) folder.
 
-All issues and notes of the audit have been addressed in the release candidate [v0.1.0](https://github.com/zodiaceco/zodiac-deployments/releases/tag/v0.1.0) with commit hash [8a77e7b224af8004bd9f2ff4e2919642e93ffd85](https://github.com/zodiaceco/zodiac-deployments/commit/8a77e7b224af8004bd9f2ff4e2919642e93ffd85) and the subsequent release [v1.0.0](https://github.com/zodiaceco/zodiac-deployments/releases/tag/v1.0.0).
-
-The audit results are available as a pdf [in this repo](https://github.com/zodiaceco/zodiac-deployments/blob/master/audits/GnosisZodiac2021Sep.pdf) or in the [g0-group's github repo](https://github.com/g0-group/Audits/blob/master/GnosisZodiac2021Sep.pdf).
-
-Later audit reports are in the [audits](https://github.com/zodiaceco/zodiac-deployments/tree/master/audits) folder:
-
-- [February 2023](https://github.com/zodiaceco/zodiac-deployments/blob/master/audits/ZodiacModifierUpdateFeb2023.pdf): modifier update.
-- [June 2026](https://github.com/zodiaceco/zodiac-deployments/blob/master/audits/ZodiacJune2026.pdf), by Côme du Crest: the signature-check patch in Delay v1.1.1 and Roles v2.1.1.
-- [October 2026](https://github.com/zodiaceco/zodiac-deployments/blob/master/audits/ZodiacOctober2026.pdf), by Côme du Crest: [zodiac-core](https://github.com/zodiaceco/zodiac-core) and [Roles](https://github.com/zodiaceco/zodiac-modifier-roles) v3.
+The first audit of the core contracts, by the [G0 group](https://github.com/g0-group) in [September 2021](https://github.com/zodiaceco/zodiac-deployments/blob/master/audits/2021-09-g0-group-zodiac.pdf), was addressed in the release candidate [v0.1.0](https://github.com/zodiaceco/zodiac-deployments/releases/tag/v0.1.0) with commit hash [8a77e7b224af8004bd9f2ff4e2919642e93ffd85](https://github.com/zodiaceco/zodiac-deployments/commit/8a77e7b224af8004bd9f2ff4e2919642e93ffd85) and the subsequent release [v1.0.0](https://github.com/zodiaceco/zodiac-deployments/releases/tag/v1.0.0).
 
 ### Security and Liability
 
