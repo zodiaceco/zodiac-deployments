@@ -210,8 +210,6 @@ The [Zodiac documentation](https://docs.zodiac.eco) offers tutorials on how to u
 
 All Zodiac audit reports, for the core contracts and for each module, modifier and guard, are listed in the [audits](https://github.com/zodiaceco/zodiac-deployments/tree/master/audits) folder.
 
-The first audit of the core contracts, by the [G0 group](https://github.com/g0-group) in [September 2021](https://github.com/zodiaceco/zodiac-deployments/blob/master/audits/2021-09-g0-group-zodiac.pdf), was addressed in the release candidate [v0.1.0](https://github.com/zodiaceco/zodiac-deployments/releases/tag/v0.1.0) with commit hash [8a77e7b224af8004bd9f2ff4e2919642e93ffd85](https://github.com/zodiaceco/zodiac-deployments/commit/8a77e7b224af8004bd9f2ff4e2919642e93ffd85) and the subsequent release [v1.0.0](https://github.com/zodiaceco/zodiac-deployments/releases/tag/v1.0.0).
-
 ### Security and Liability
 
 All contracts and tooling are WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
