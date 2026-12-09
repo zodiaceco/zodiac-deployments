@@ -1,8 +1,6 @@
 # Zodiac Audits
 
-Security audit reports for the Zodiac contracts, newest first. The reports were collected from the Zodiac repositories (including their git history) and from the [G0 Group audits repository](https://github.com/g0-group/Audits). Most of them are also kept in the audited repository.
-
-Scope is as stated in each report. Repositories under `gnosis/` have since moved; links point to their current location.
+Zodiac contracts are audited by independent security firms and auditors. Reports are listed below, newest first.
 
 | Date | Auditor | Scope | Report |
 | --- | --- | --- | --- |
