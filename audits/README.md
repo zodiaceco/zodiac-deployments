@@ -40,4 +40,4 @@ Scope is as stated in each report. Repositories under `gnosis/` have since moved
 | Date | Auditor | Scope | Report |
 | --- | --- | --- | --- |
 | not stated | Côme du Crest | `SnapshotSigner.sol` in [snapshot-signer](https://github.com/zodiaceco/snapshot-signer) at [083c33e](https://github.com/zodiaceco/snapshot-signer/commit/083c33ef390f4c60e02429861c36050371c0d0e5) | [Notion page](https://gnosischain.notion.site/Snapshot-Signer-f890f1f3dba74f11bdd1702d17d9e05c) (no PDF) |
-| not stated | [Omniscia](https://omniscia.io) | [cow-order-signer](https://github.com/zodiaceco/cow-order-signer) | Unavailable: the [linked report](https://omniscia.io/reports/gnosis-guild-cow-order-signer-654ca7b04ca7a30019c86b95/) returns 404 |
+| not stated | [Omniscia](https://omniscia.io) | [cow-order-signer](https://github.com/zodiaceco/cow-order-signer) | [Omniscia report](https://omniscia.io/reports/gnosis-guild-cow-order-signer-654ca7b04ca7a30019c86b95/) |
