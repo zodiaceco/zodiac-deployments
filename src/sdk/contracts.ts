@@ -112,7 +112,7 @@ export const CanonicalAddresses: Record<
     "1.0.0": "0x7dE07b9De0bf0FABf31A188DE1527034b2aF36dB",
   },
   [MastercopyName.SIGN_TYPED_MESSAGE_LIB]: {
-    "1.0.0": "0xD8E9A20F9fDcaE4e6390cc0724D88853C50D07e3",
+    "1.0.0": "0x94edbd8c1C1da5eBcaFFC0BD93b83bFFC0926012",
   },
 };
 
