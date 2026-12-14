@@ -1,31 +1,23 @@
-# Zodiac: The expansion pack for DAOs
+# Zodiac
 
 [![Build Status](https://github.com/zodiaceco/zodiac-deployments/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/zodiaceco/zodiac-deployments/actions/workflows/ci.yml?query=branch%3Amaster)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](https://github.com/gnosisguild/CODE_OF_CONDUCT)
 
-A composable design philosophy for DAOs, [Zodiac](https://gnosisguild.mirror.xyz/OuhG5s2X5uSVBx1EK4tKPhnUc91Wh9YM0fwSnC8UNcg) is a collection of tools built according to an open standard.
+Open infrastructure for self-custody. Zodiac is a set of modular onchain contracts for operating [Safe](https://safe.global) accounts with institutional-grade policies: scoped permissions, time delays and programmable execution, enforced by the account itself rather than by an offchain service.
 
-![Zodiac Icons](https://images.mirror-media.xyz/nft/c8c9031b-06b1-4344-baf2-c1d2d24cfc4f.png)
+Teams use Zodiac to run treasuries, custody platforms, automation and AI agents on Safe without giving every operator full signer power. DAOs use the same contracts to connect onchain governance to their Safe.
 
-The Zodiac collection of tools can be accessed through the Zodiac App available on [Safe](https://safe.global/), as well as through the repositories below. If you have any questions about Zodiac, join the [Gnosis Guild Discord](https://discord.gnosisguild.org).
+This repository is the registry of Zodiac's deployed contracts: canonical addresses, per-version ABIs and verified sources for every supported network, published as [`@zodiaceco/deployments`](https://www.npmjs.com/package/@zodiaceco/deployments), plus the tooling we use to deploy and verify them. Learn more at [zodiac.eco](https://zodiac.eco) and in the [documentation](https://docs.zodiac.eco).
 
-This repository holds the mastercopy registry and tooling, and links to each tool's own repository below. (For guides and tutorials, see the [Zodiac documentation](https://docs.zodiac.eco).)
+## How Zodiac works
 
-Zodiac enables:
+Zodiac extends a Safe, or any account that implements [`IAvatar`](https://github.com/zodiaceco/zodiac-core/blob/master/contracts/interfaces/IAvatar.sol), with three kinds of contracts. The account keeps the assets and its address; the contracts decide who can act through it and under which conditions.
 
-- Flexible, module-based control of programmable accounts
-- Un-opinionated standards for programmable account interaction
-- Reusable implementations of core and factory logic
+- **Modules** give the account an additional way to initiate transactions, for example governance outcomes or messages from another chain. They import `Module.sol`.
+- **Modifiers** sit between a module and the account and constrain what gets through. Roles enforces fine-grained permissions; Delay adds a cancellable time lock. They import `Modifier.sol` and expose `IAvatar` themselves, so they can be chained.
+- **Guards** run checks before and after each transaction. They import `BaseGuard.sol`.
 
-The Zodiac open standard consists of Avatars, Modules, Modifiers, and Guards architecture:
-
-**1. Avatars** are programmable Ethereum accounts, like [Safe](https://safe.global/). Avatars are the address that holds balances, owns systems, executes transactions, is referenced externally, and ultimately represents your DAO. Avatars must expose an interface like `IAvatar.sol`.
-
-**2. Modules** are contracts enabled by an Avatar that implement some decision making logic. They should import `Module.sol`.
-
-**3. Modifiers** are contracts that sit between Modules and Avatars to modify the Module's behavior. For example, they might enforce a delay on all functions a Module attempts to execute. Modifiers should import `Modifier.sol` and must expose an interface like `IAvatar.sol`.
-
-**4. Guards** are contracts that can be enabled on Modules and implement pre- or post-checks on each transaction that the Module executes. This allows Avatars to do things like limit the scope of addresses and functions that a module can call or ensure a certain state is never changed by a module. Guards should import `BaseGuard.sol`.
+The base contracts live in [zodiac-core](https://github.com/zodiaceco/zodiac-core).
 
 ## Overview
 
@@ -171,44 +163,43 @@ Configure these in a `.env` file — see `.env.sample`:
   wallet instead of `MNEMONIC` (e.g. to use a hardware wallet). When enabled,
   Frame must be running and `MNEMONIC` is ignored.
 
-### Zodiac compliant tools
+## Contracts
 
-#### Avatars
+### Permissions and execution
 
-- **[Safe](https://safe.global)**: The most trusted platform for managing digital assets on Ethereum. Zodiac embraces Safe as a powerful, extensible and programmable account standard. Safe is the reference implementation of the [IAvatar.sol](https://github.com/zodiaceco/zodiac-core/blob/master/contracts/interfaces/IAvatar.sol) interface specified in `zodiac-core`. However, all Zodiac tools are framework agnostic, and they can be plugged into any programmable account that implements the IAvatar interface.
+- **[Roles](https://github.com/zodiaceco/zodiac-modifier-roles)**: role-based permissions for any address, scoped down to targets, functions, parameters, call types and value, with allowances for rate-limited spending.
+- **[Delay](https://github.com/zodiaceco/zodiac-modifier-delay)**: a time lock between when a transaction is proposed and when it executes, during which it can be cancelled.
 
-#### Modules
+### Governance and cross-chain
 
-- **[Bridge](https://github.com/zodiaceco/zodiac-module-bridge)** (developed by [Gnosis Guild](https://x.com/zodiaceco)): This module allows an address on one chain to control an avatar on another chain using an Arbitrary Message Bridge (AMB). This enables a DAO on one chain to control assets and interact with systems like a Safe on a different chain.
-- **[Exit](https://github.com/zodiaceco/zodiac-module-exit)** (developed by [Gnosis Guild](https://x.com/zodiaceco)): This module allows users to redeem a designated token for a relative share of an avatar's assets, similar to MolochDAO's infamous rageQuit() function.
-- **[Governor](https://github.com/zodiaceco/zodiac-module-oz-governor)** (developed by [Gnosis Guild](https://x.com/zodiaceco)): An opinionated implementation of [OpenZeppelin's Governor contracts](https://docs.openzeppelin.com/contracts/4.x/api/governance) designed to be used in a Zodiac-style setup, allowing an Avatar (like a Safe) to be controlled by on-chain governance similar to [Compound's Governor Alpha and Bravo](https://compound.finance/docs/governance).
-- **[Optimistic Governor](https://docs.outcome.finance/optimistic-governance/what-is-the-optimistic-governor)** (developed by [Outcome Finance](https://www.outcome.finance/)): This module allows on-chain executions based on Snapshot proposal results. The module utilizes UMA's optimistic oracle to govern a Safe based on a set of rules defined off-chain.
-- **[Reality](https://github.com/zodiaceco/zodiac-module-reality)** (developed by [Gnosis Guild](https://x.com/zodiaceco)): This module allows on-chain execution based on the outcome of events reported by Reality.eth. While built initially to execute Safe transactions according to Snapshot proposals, this module is framework agnostic. It can enable proposal execution from just about anywhere. For example, it can bring Discord polls on-chain.
-- **[Safe Minion](https://github.com/HausDAO/MinionSummonerV2/blob/main/contracts/SafeMinion.sol)** (developed by [DAOHaus](https://daohaus.club)): This module allows Moloch DAOs to manage the assets in a Safe based on the outcome of v2 Moloch DAO proposals. Safe Minion enables Moloch DAOs to manage collections of NFTs, manage LP positions with AMMs, and initiate any other arbitrary interactions. It enables DAOs that start as a Safe to later delegate governance to a Moloch DAO.
-- **[Tellor](https://github.com/tellor-io/snapshot-zodiac-module)** (developed by [Tellor](https://tellor.io)): This module allows on-chain executions based on Snapshot proposal results, it uses the Tellor oracle to retrieve the data in a secure and decentralized manner.
-- **[Usul](https://github.com/SekerDAO/Usul)** (developed by [SekerDAO](https://github.com/SekerDAO)): This module allows avatars to operate with trustless tokenized DeGov, similar to Compound or Gitcoin, with a time-boxed proposal core that can register swappable voting contracts. This enables DAOs to choose from various on-chain voting methods that best suit their needs.
+- **[Reality](https://github.com/zodiaceco/zodiac-module-reality)**: executes transactions based on outcomes reported through Reality.eth, for example Snapshot votes.
+- **[Governor](https://github.com/zodiaceco/zodiac-module-oz-governor)**: onchain governance for a Safe, based on [OpenZeppelin Governor](https://docs.openzeppelin.com/contracts/4.x/api/governance).
+- **[Bridge](https://github.com/zodiaceco/zodiac-module-bridge)**: lets an address on one chain control a Safe on another through an arbitrary message bridge.
+- **[Exit](https://github.com/zodiaceco/zodiac-module-exit)**: lets token holders redeem a token for a pro-rata share of the account's assets.
 
-#### Modifiers
+### Guards
 
-- **[Delay](https://github.com/zodiaceco/zodiac-modifier-delay)** (developed by [Gnosis Guild](https://x.com/zodiaceco)): This modifier allows avatars to enforce a time delay between when a module initiates a transaction and when it will be executed by an avatar.
-- **[Roles](https://github.com/zodiaceco/zodiac-modifier-roles)** (developed by [Gnosis Guild](https://x.com/zodiaceco)): This modifier allows for fine-grained, role-based, access control for enabled modules. Scopes for a given role include allowed addresses, and optionally include allowed functions on allowed addresses, allowed parameters on allowed functions, whether or not delegate calls are allowed to an allowed address, and whether or not value (ETH) can be sent to an allowed address.
+- **[Scope](https://github.com/gnosisguild/zodiac-guard-scope)**: limits the addresses and functions an account's owners can call. For new setups, use Roles.
 
-#### Guards
+### Built by others
 
-- **[Meta](https://github.com/cardstack/cardstack-meta-guard)** (developed by [Cardstack](https://twitter.com/cardstack)): This guard allows an avatar to have multiple checking processes by registering multiple guards to this meta guard.
-- **[Scope](https://github.com/gnosisguild/zodiac-guard-scope)** (developed by [Gnosis Guild](https://x.com/zodiaceco)): This guard allows an avatar to limit the scope of the addressable functions with which its owners can interact. This enables the avatar to define granular permissions for different control mechanisms.
+Zodiac is an open standard; these contracts are built and maintained by other teams.
 
-## Support and Contributions
+- **[Optimistic Governor](https://docs.outcome.finance/optimistic-governance/what-is-the-optimistic-governor)** (Outcome Finance): executes Snapshot results through UMA's optimistic oracle.
+- **[Tellor](https://github.com/tellor-io/snapshot-zodiac-module)** (Tellor): executes Snapshot results using the Tellor oracle.
+- **[Safe Minion](https://github.com/HausDAO/MinionSummonerV2/blob/main/contracts/SafeMinion.sol)** (DAOHaus): lets a Moloch v2 DAO manage a Safe.
+- **[Usul](https://github.com/SekerDAO/Usul)** (SekerDAO): token-based governance with swappable voting strategies.
+- **[Meta](https://github.com/cardstack/cardstack-meta-guard)** (Cardstack): combines several guards into one.
 
-Have you built something cool that belongs in this collection of Zodiac tools and want to add it to the list? Follow our [contribution guidelines](https://github.com/zodiaceco/zodiac-deployments/blob/master/CONTRIBUTING.md) to open a PR!
+Built a Zodiac-compatible contract? See the [contribution guidelines](https://github.com/zodiaceco/zodiac-deployments/blob/master/CONTRIBUTING.md) to add it here.
 
-If you have any questions about Zodiac, join the [Gnosis Guild Discord](https://discord.gnosisguild.org/). Follow [@zodiaceco](https://x.com/zodiaceco) on X for updates.
+## Audits
 
-The [Zodiac documentation](https://docs.zodiac.eco) offers tutorials on how to use the Zodiac App.
+Every Zodiac contract has been audited by independent auditors. The reports are listed in [audits](https://github.com/zodiaceco/zodiac-deployments/tree/master/audits).
 
-### Audits
+## Support
 
-All Zodiac audit reports, for the core contracts and for each module, modifier and guard, are listed in the [audits](https://github.com/zodiaceco/zodiac-deployments/tree/master/audits) folder.
+Follow [@zodiaceco](https://x.com/zodiaceco) on X for updates, and learn more at [zodiac.eco](https://zodiac.eco).
 
 ### Security and Liability
 
