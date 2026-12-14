@@ -1,13 +1,13 @@
 {
   "contractName": "SignTypedMessageLib",
   "sourceName": "contracts/periphery/signing/SignTypedMessageLib.sol",
-  "compilerVersion": "v0.8.38+commit.1835d247",
+  "compilerVersion": "v0.8.39+commit.ce47f2c8",
   "constructorArguments": "",
   "compilerInput": {
     "language": "Solidity",
     "sources": {
       "contracts/periphery/PeripheryTypes.sol": {
-        "content": "// SPDX-License-Identifier: BUSL-1.1\n// Copyright (c) 2026 Zodiac Labs GmbH\n// Zodiac Roles Modifier v3\n// Converts to LGPL-3.0-or-later on 2030-03-01\npragma solidity >=0.8.28 <0.9.0;\n\n/**\n * @dev How an ABI value is laid out in calldata. Mirrors `Encoding` in the\n *      Evaluator so callers can use the same codes for both.\n */\nenum Encoding {\n    Word,\n    Buffer,\n    Array,\n    Tuple\n}\n"
+        "content": "// SPDX-License-Identifier: BUSL-1.1\n// Copyright (c) 2026 Zodiac Labs GmbH\n// Zodiac Roles Modifier v3\n// Converts to LGPL-3.0-or-later on 2030-03-01\npragma solidity >=0.8.28 <0.9.0;\n\n/**\n * @dev How an ABI value is laid out in calldata. Mirrors `Encoding` in the\n *      Evaluator so callers can use the same codes for both.\n */\nenum Encoding {\n    Word,\n    Buffer,\n    Tuple,\n    Array\n}\n"
       },
       "contracts/periphery/interfaces/SafeStorage.sol": {
         "content": "// SPDX-License-Identifier: BUSL-1.1\n// Copyright (c) 2026 Zodiac Labs GmbH\n// Zodiac Roles Modifier v3\n// Converts to LGPL-3.0-or-later on 2030-03-01\npragma solidity >=0.8.28 <0.9.0;\n\n/**\n * @title SafeStorage - Storage layout of the Safe contracts\n */\ncontract SafeStorage {\n    // From /common/Singleton.sol\n    address internal singleton;\n    // From /common/ModuleManager.sol\n    mapping(address => address) internal modules;\n    // From /common/OwnerManager.sol\n    mapping(address => address) internal owners;\n    uint256 internal ownerCount;\n    uint256 internal threshold;\n\n    // From /Safe.sol\n    uint256 internal nonce;\n    bytes32 internal _deprecatedDomainSeparator;\n    mapping(bytes32 => uint256) internal signedMessages;\n    mapping(address => mapping(bytes32 => uint256)) internal approvedHashes;\n}\n"
