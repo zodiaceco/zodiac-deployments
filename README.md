@@ -199,7 +199,7 @@ Every Zodiac contract has been audited by independent auditors. The reports are 
 
 ## Support
 
-Follow [@zodiaceco](https://x.com/zodiaceco) on X for updates, and learn more at [zodiac.eco](https://zodiac.eco).
+Questions about Zodiac? Join the [Discord](https://discord.gg/gnosisguild). Follow [@zodiaceco](https://x.com/zodiaceco) on X for updates, and learn more at [zodiac.eco](https://zodiac.eco).
 
 ### Security and Liability
 
